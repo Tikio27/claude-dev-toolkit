@@ -7,9 +7,9 @@
 | <img src="plugins/session-handoff/.claude-plugin/icon.png" width="48" alt=""> | [**Session Handoff**](plugins/session-handoff) | `/session-handoff:handoff` saves the task, decisions, next steps and git state. `/session-handoff:resume` picks it up in a fresh session and first tells you whether the repository still matches (`CURRENT`, `DRIFTED`, `STALE`, `MISMATCH`). |
 | <img src="plugins/context-guardian/.claude-plugin/icon.png" width="48" alt=""> | [**Context Guardian**](plugins/context-guardian) | A live band above the prompt with context fill, tokens and cache hits, one alert at the warning and critical levels, a `/guardian` dashboard, and a one-click "Prepare handoff". |
 
-```text
-CTX 4% AC ≈62% ▲WARN in 42k out 62 · cache 85% · 42k/1.00M [ Handoff ] [ Details ] [ Hide ]
-```
+![Session Handoff in a real Claude Code session: /session-handoff:handoff, a new session, then /session-handoff:resume reports CURRENT. The Context Guardian band is above the prompt.](docs/assets/demo-handoff-resume.gif)
+
+*A real, unedited Claude Code 2.1.332 session (Haiku 5.5) in a small demo repository, replayed with idle time shortened.*
 
 **Local-only.** Nothing is sent anywhere, neither plugin calls a model of its own, and Session Handoff never changes your repository. MIT licensed.
 
@@ -39,6 +39,8 @@ Details and the evidence class behind each row: [docs/COMPATIBILITY.md](docs/COM
 
 ## Session Handoff in 30 seconds
 
+![A fresh session after /session-handoff:resume: Verdict CURRENT, then the task, where it stands, uncommitted files, blockers and the proposed next step.](docs/assets/session-handoff-resume.png)
+
 ```text
 session A   /session-handoff:handoff
             → Claude writes the narrative (task, decisions, next steps, evidenced tests)
@@ -53,6 +55,8 @@ session B   /session-handoff:resume
 The script only reads your repository. It never stages, commits, stashes, checks out or edits files, and it never reads file contents into a handoff.
 
 ## Context Guardian in 30 seconds
+
+![The Context Guardian band under a finished turn: CTX 4%, AC ≈4% OK, tokens in and out, cache 95%, 38k of a 1M window, with Details and Hide buttons.](docs/assets/context-guardian-band.png)
 
 ```text
 CTX 4% AC ≈62% ▲WARN in 42k out 62 · cache 85% · 42k/1.00M [ Handoff ] [ Details ] [ Hide ]
