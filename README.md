@@ -58,6 +58,10 @@ The script only reads your repository. It never stages, commits, stashes, checks
 
 ![The Context Guardian band under a finished turn: CTX 4%, AC ≈4% OK, tokens in and out, cache 95%, 38k of a 1M window, with Details and Hide buttons.](docs/assets/context-guardian-band.png)
 
+![The /guardian dashboard docked beside the conversation: the Context and Auto-compaction cards, then the Tokens, Composition and Help sections (Diagnostics and Data sources).](docs/assets/context-guardian-dashboard.gif)
+
+*`/guardian`, then `/guardian tokens`, `composition` and `help`, in the same kind of real session.*
+
 ```text
 CTX 4% AC ≈62% ▲WARN in 42k out 62 · cache 85% · 42k/1.00M [ Handoff ] [ Details ] [ Hide ]
 ```
