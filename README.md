@@ -1,13 +1,29 @@
 # Claude Dev Toolkit
 
-Two independent Claude Code extensions for session continuity and context visibility. Each installs and works on its own, in any repository and with any stack.
+**Stop losing your place when a Claude Code session ends or fills up.** Two independent plugins for Claude Code:
 
-**Version `0.2.1`** (directory readiness; behaviour unchanged from `0.2.0`, the first release after a private beta of `0.2.0-rc.3` in the maintainer's own projects: daily use with debug logs, results in [docs/COMPATIBILITY.md](docs/COMPATIBILITY.md)). Built on Claude Code's early-access Mods API, so host behaviour can change between Claude Code versions. Read [What has been validated](#what-has-been-validated) before relying on it. MIT licensed.
+| | Plugin | What you get |
+|---|---|---|
+| <img src="plugins/session-handoff/.claude-plugin/icon.png" width="48" alt=""> | [**Session Handoff**](plugins/session-handoff) | `/session-handoff:handoff` saves the task, decisions, next steps and git state. `/session-handoff:resume` picks it up in a fresh session and first tells you whether the repository still matches (`CURRENT`, `DRIFTED`, `STALE`, `MISMATCH`). |
+| <img src="plugins/context-guardian/.claude-plugin/icon.png" width="48" alt=""> | [**Context Guardian**](plugins/context-guardian) | A live band above the prompt with context fill, tokens and cache hits, one alert at the warning and critical levels, a `/guardian` dashboard, and a one-click "Prepare handoff". |
 
-| Component | What it is |
-|---|---|
-| [`session-handoff`](plugins/session-handoff) | Plugin with two skills, `/session-handoff:handoff` and `/session-handoff:resume`. It records the task and the git state, then resumes in a fresh session after checking whether the repository still matches. |
-| [`context-guardian`](plugins/context-guardian) | Mod (TypeScript Mods API): a usage band above the prompt, a `/guardian` dashboard, threshold and token alerts, and a manual "Prepare handoff" button. No model calls, no files, no network. |
+```text
+CTX 4% AC ≈62% ▲WARN in 42k out 62 · cache 85% · 42k/1.00M [ Handoff ] [ Details ] [ Hide ]
+```
+
+**Local-only.** Nothing is sent anywhere, neither plugin calls a model of its own, and Session Handoff never changes your repository. MIT licensed.
+
+## Quick install
+
+```bash
+claude plugin marketplace add Tikio27/claude-dev-toolkit
+claude plugin install session-handoff@claude-dev-toolkit
+claude plugin install context-guardian@claude-dev-toolkit
+```
+
+Install either one alone if you prefer. Session Handoff needs `node` 20+ and `git`; Context Guardian needs nothing else. Details, uninstall and what is left behind: [Install and uninstall](#install-and-uninstall).
+
+**Version `0.2.1`** (directory readiness; behaviour unchanged from `0.2.0`, the first release after a private beta of `0.2.0-rc.3` in the maintainer's own projects: daily use with debug logs, results in [docs/COMPATIBILITY.md](docs/COMPATIBILITY.md)). Built on Claude Code's early-access Mods API, so host behaviour can change between Claude Code versions. Verified on macOS; read [What has been validated](#what-has-been-validated) before relying on it.
 
 ## What has been validated
 
