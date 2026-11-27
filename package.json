@@ -1,6 +1,6 @@
 {
   "name": "claude-dev-toolkit",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "author": "Tikio27 (https://github.com/Tikio27)",
   "license": "MIT",
   "private": true,
@@ -10,10 +10,11 @@
     "node": ">=22.18"
   },
   "scripts": {
-    "test": "node --test \"plugins/*/test/*.test.mjs\" \"test/*.test.mjs\"",
+    "test": "node --import ./test/support/ts-resolve.mjs --test \"plugins/*/test/*.test.mjs\" \"test/*.test.mjs\"",
     "test:mod": "claude plugin test plugins/context-guardian",
     "test:all": "npm test && npm run test:mod",
     "validate": "claude plugin validate plugins/session-handoff && claude plugin validate plugins/context-guardian && claude plugin validate .",
+    "validate:directory": "cd plugins && claude plugin validate --strict ./session-handoff && claude plugin validate --strict ./context-guardian",
     "release-check": "node scripts/release-check.mjs",
     "release-check:snapshot": "node scripts/release-check.mjs --snapshot",
     "demo": "bash scripts/demo.sh",

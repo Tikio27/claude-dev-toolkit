@@ -1,6 +1,6 @@
 {
   "name": "session-handoff",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "author": { "name": "Tikio27", "url": "https://github.com/Tikio27" },
   "license": "MIT",
   "description": "Portable, repository-aware session handoffs: capture task state and git state, then resume in a fresh session with drift detection. Local-only, read-only towards your repository.",

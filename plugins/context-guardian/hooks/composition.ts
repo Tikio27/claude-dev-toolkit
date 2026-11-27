@@ -7,7 +7,7 @@
 //
 // These are ESTIMATES: Claude Code counts a summary breakdown locally, and its Messages row is reconciled to the
 // last response's measured usage. They are not an exact attribution of tokens.
-import type { GuardianComposition, GuardianCompositionRow } from '../types/index.d.ts'
+import type { GuardianComposition, GuardianCompositionRow } from '../types'
 
 const isNum = (v: unknown): v is number => typeof v === 'number' && Number.isFinite(v)
 const KINDS: ReadonlySet<string> = new Set(['used', 'free', 'buffer', 'deferred'])

@@ -4,7 +4,7 @@
 // worker, so that it adds no test process running next to the M7-05 timing test.)
 import { expect, test, mock } from 'claude-code/testing'
 import type { On } from 'claude-code'
-import { projectIdOf } from '../hooks/history.ts'
+import { projectIdOf } from '../hooks/history'
 
 const PANE = {
   plugin: 'context-guardian', component: 'Pane', requestId: 'context-guardian',

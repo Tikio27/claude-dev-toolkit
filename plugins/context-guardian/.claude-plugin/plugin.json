@@ -1,6 +1,6 @@
 {
   "name": "context-guardian",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "author": { "name": "Tikio27", "url": "https://github.com/Tikio27" },
   "license": "MIT",
   "description": "Context-window and token visibility: an always-on usage band, threshold alerts, an optional per-turn pane with a session timer, a manual handoff button and opt-in local session history. No model calls.",

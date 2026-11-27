@@ -16,12 +16,12 @@
 //   stale           marked for a re-read (the auto-compact threshold after a compaction)
 //   other-window    read for another model window (after a model switch); it does not apply
 // Turn-based figures name their turn instead. Rate limits and the cost carry no timestamp of their own: their freshness is not tracked.
-import type { GuardianContext, GuardianTurn, GuardianAutoCompact, GuardianRateLimit, GuardianCompaction, GuardianComposition, GuardianBudget, GuardianHistory } from '../types/index.d.ts'
-import { elapsedOf } from './timer.ts'
-import { percentOf, compactProximity, cacheHitPercent } from './core.ts'
-import { EN } from './messages-en.ts'
-import type { Messages } from './messages-en.ts'
-import { reasonText } from './i18n.ts'
+import type { GuardianContext, GuardianTurn, GuardianAutoCompact, GuardianRateLimit, GuardianCompaction, GuardianComposition, GuardianBudget, GuardianHistory } from '../types'
+import { elapsedOf } from './timer'
+import { percentOf, compactProximity, cacheHitPercent } from './core'
+import { EN } from './messages-en'
+import type { Messages } from './messages-en'
+import { reasonText } from './i18n'
 
 export type Provenance = 'OBSERVED' | 'DERIVED' | 'ESTIMATED' | 'UNAVAILABLE'
 export const PROVENANCE_CLASSES: readonly Provenance[] = ['OBSERVED', 'DERIVED', 'ESTIMATED', 'UNAVAILABLE']

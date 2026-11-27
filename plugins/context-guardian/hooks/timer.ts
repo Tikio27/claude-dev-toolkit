@@ -6,7 +6,7 @@
 //  - Active (turns): the sum of the wall-clock lengths Claude Code reported for the main-thread turns completed since then
 //    (turn.complete durationMs, the figure behind its "Baked for 1m 4s" line), each counted once. It measures how long Claude Code was
 //    working on a turn (tools and any wait inside the turn included), not keyboard or human activity; a running turn is added when it completes.
-import type { GuardianBudget, GuardianClockSeen } from '../types/index.d.ts'
+import type { GuardianBudget, GuardianClockSeen } from '../types'
 
 /** A reported duration above this is not plausible for one turn and is not added (it would distort the total). */
 export const MAX_TURN_MS = 24 * 60 * 60 * 1000

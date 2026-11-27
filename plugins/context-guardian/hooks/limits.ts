@@ -2,7 +2,7 @@
 //
 // The host types these entries, so malformed ones are not expected; this keeps a bad one from reaching the screen as "undefined%" or "[object Object]",
 // from throwing in the renderer, or from drawing an unbounded label. Valid entries pass through unchanged. An entry that cannot be trusted is dropped.
-import type { GuardianRateLimit } from '../types/index.d.ts'
+import type { GuardianRateLimit } from '../types'
 
 const KIND = /^[A-Za-z0-9_.-]{1,32}$/
 export const MAX_LIMIT_ENTRIES = 8        // entries kept

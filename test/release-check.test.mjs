@@ -91,6 +91,18 @@ test('judgeValidate accepts the 2.1.332 validator output, and still fails closed
   assert.ok(rc.judgeValidate(skill, 0).problems.some((p) => /unlisted informational entry/.test(p)), 'an unexpected provided skill fails')
 })
 
+test('judgeValidate accepts the 0.2.1 output (icons, extensionless imports: a clean directory check, no TS5097), and still fails closed', () => {
+  const clean = fs.readFileSync(path.join(here, 'fixtures', 'validate-ok-2.1.332-icons.txt'), 'utf8')
+  const j = rc.judgeValidate(clean, 0)
+  assert.deepEqual(j.problems, [])
+  assert.equal(j.targets, 3)
+  assert.equal(j.acceptedWarnings['ts5097-host-config'] ?? 0, 0)
+  const warned = clean.replace('✔ These checks found nothing to report', '⚠ Found 1 plugin directory warning:\n\n  ❯ something new (NEW_CODE)')
+  assert.ok(rc.judgeValidate(warned, 0).problems.some((p) => /unlisted directory-warning: something new/.test(p)), 'a new directory warning still fails')
+  const stray = clean.replace('✔ These checks found nothing to report', '✔ These checks found nothing to report\n  ❯ an entry after the clean line')
+  assert.ok(rc.judgeValidate(stray, 0).problems.length > 0, 'an entry listed under the clean line is not accepted')
+})
+
 test('judgeValidate fails on an unlisted warning, a nonzero exit, a failed target or an extra engine call', () => {
   const warn = FIXTURE + '\n⚠ Found 1 warning:\n\n  ❯ surprise: something new\n'
   assert.ok(rc.judgeValidate(warn, 0).problems.some((p) => /unlisted warning/.test(p)))

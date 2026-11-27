@@ -7,7 +7,24 @@ CTX 4% AC ≈62% ▲WARN in 42k out 62 · cache 85% · 42k/1.00M [ Handoff ] [ D
 CTX 4% AC ≈62% ▲WARN [ Handoff ] [ Details ]                                                  (narrow)
 ```
 
-**Version 0.2.0.** MIT licensed. Built on Claude Code's early-access Mods API.
+**Version 0.2.1.** MIT licensed. Built on Claude Code's early-access Mods API.
+
+## Install
+
+In Claude Code:
+
+```text
+/plugin install context-guardian --marketplace Tikio27/claude-dev-toolkit
+```
+
+Or from a shell:
+
+```bash
+claude plugin marketplace add Tikio27/claude-dev-toolkit
+claude plugin install context-guardian@claude-dev-toolkit
+```
+
+The shell commands were checked on Claude Code 2.1.332; the one-step `/plugin install … --marketplace` form is the one Claude Code's validator recommends and was not run.
 
 ## Requirements and validated scope
 

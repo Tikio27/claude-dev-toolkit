@@ -1,6 +1,6 @@
 // Spanish glossary (vNext Phase 4B). Data only. Same entries, same order and same classes as the English GLOSSARY (a test checks it);
 // `terms` lists the abbreviations the Spanish screens print. The figures quoted are the code's (checked like the English ones).
-import type { GlossaryEntry } from './glossary.ts'
+import type { GlossaryEntry } from './glossary'
 
 export const GLOSSARY_ES: readonly GlossaryEntry[] = [
   { title: 'Contexto % (CTX)', terms: ['CTX', 'k', 'M', 'tokens'], classes: ['OBSERVED', 'DERIVED'],

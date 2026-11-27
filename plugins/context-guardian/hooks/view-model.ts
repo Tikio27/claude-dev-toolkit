@@ -8,11 +8,11 @@
 //
 // It only reads values core.ts already computes; it changes no threshold,
 // alert or compaction logic.
-import type { GuardianConfig, GuardianContext, GuardianTurn, GuardianAutoCompact } from '../types/index.d.ts'
-import { EN } from './messages-en.ts'
-import type { Messages } from './messages-en.ts'
-import { percentOf, levelFor, effectivePercent, cacheHitPercent, totalInput, formatTokens } from './core.ts'
-import type { Level } from './core.ts'
+import type { GuardianConfig, GuardianContext, GuardianTurn, GuardianAutoCompact } from '../types'
+import { EN } from './messages-en'
+import type { Messages } from './messages-en'
+import { percentOf, levelFor, effectivePercent, cacheHitPercent, totalInput, formatTokens } from './core'
+import type { Level } from './core'
 
 export type BandLayout = 'auto' | 'compact' | 'minimal'
 export const BAND_LAYOUTS: readonly BandLayout[] = ['auto', 'compact', 'minimal']

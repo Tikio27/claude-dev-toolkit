@@ -5,8 +5,8 @@
 // same validation (parseHistory) and the same retention (prune) the History view applies, so an export never shows an expired or invalid
 // record. Only fields the Phase 5 schema already stores: never the salt, a raw session id, a raw project directory, a path, a model name,
 // a prompt or a response. The record and project ids are the stored salted SHA-256 prefixes, unchanged.
-import type { HistoryDoc, HistoryRecord } from '../types/index.d.ts'
-import { HISTORY_VERSION } from './history.ts'
+import type { HistoryDoc, HistoryRecord } from '../types'
+import { HISTORY_VERSION } from './history'
 
 export const EXPORT_FORMAT = 'context-guardian-history'
 export const EXPORT_VERSION = 1

@@ -10,11 +10,11 @@
 //    billing figure and not unique tokens: a cache write that expired and was rewritten counts again). Cache reads are kept
 //    apart and never counted.
 //  - Compactions: observed compactions. Cumulative alerts fire once; /clear and resume reset them.
-import type { GuardianBudget, GuardianBudgetAlerts, GuardianBudgetConfig, GuardianUsage } from '../types/index.d.ts'
-import { formatTokens } from './core.ts'
-import { usableDuration } from './timer.ts'
-import { EN } from './messages-en.ts'
-import type { Messages } from './messages-en.ts'
+import type { GuardianBudget, GuardianBudgetAlerts, GuardianBudgetConfig, GuardianUsage } from '../types'
+import { formatTokens } from './core'
+import { usableDuration } from './timer'
+import { EN } from './messages-en'
+import type { Messages } from './messages-en'
 
 export const BUDGET_DEFAULTS: GuardianBudgetConfig = { contextTokens: 0, sessionTokens: 0, compactions: 3 }
 export const NO_BUDGET_ALERTS: GuardianBudgetAlerts = { context: false, session: false, compactions: false }

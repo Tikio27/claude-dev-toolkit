@@ -2,7 +2,7 @@
 
 Two independent Claude Code extensions for session continuity and context visibility. Each installs and works on its own, in any repository and with any stack.
 
-**Version `0.2.0`.** The first release after a private beta of `0.2.0-rc.3` in the maintainer's own projects (daily use with debug logs; results in [docs/COMPATIBILITY.md](docs/COMPATIBILITY.md)). Built on Claude Code's early-access Mods API, so host behaviour can change between Claude Code versions. Read [What has been validated](#what-has-been-validated) before relying on it. MIT licensed.
+**Version `0.2.1`** (directory readiness; behaviour unchanged from `0.2.0`, the first release after a private beta of `0.2.0-rc.3` in the maintainer's own projects: daily use with debug logs, results in [docs/COMPATIBILITY.md](docs/COMPATIBILITY.md)). Built on Claude Code's early-access Mods API, so host behaviour can change between Claude Code versions. Read [What has been validated](#what-has-been-validated) before relying on it. MIT licensed.
 
 | Component | What it is |
 |---|---|

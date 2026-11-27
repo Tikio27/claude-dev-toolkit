@@ -1,0 +1,59 @@
+Validating plugin manifest: /repo/plugins/session-handoff/.claude-plugin/plugin.json
+
+Provides:
+
+  ❯ skills: session-handoff:handoff
+  ❯ skills: session-handoff:resume
+
+Hosts not read for: skills (2)
+
+Plugin directory checks for /repo/plugins/session-handoff. The plugin directory is the catalog that plugins are submitted to; this is a subset of what it runs.
+
+✔ These checks found nothing to report
+
+The directory also runs a safety scan and a policy review that this command does not.
+
+✔ Validation passed
+Validating plugin manifest: /repo/plugins/context-guardian/.claude-plugin/plugin.json
+
+  ❯ types ./types/index.d.ts declares on $: nothing (no EngineInterface member)
+  ❯ types ./types/index.d.ts declares state: context-guardian.context, context-guardian.series, context-guardian.turns, context-guardian.turnCount, context-guardian.alert, context-guardian.rateLimits, context-guardian.costUsd, context-guardian.compactions, context-guardian.hidden, context-guardian.autoCompact, context-guardian.section, context-guardian.composition, context-guardian.budget, context-guardian.budgetAlerts, context-guardian.setup, context-guardian.sessionId, context-guardian.clockSeen, context-guardian.history, context-guardian.historyConfirm, context-guardian.historyCleared, context-guardian.historyBroken, context-guardian.historyExport
+
+Validating hooks: /repo/plugins/context-guardian/hooks/hooks.json
+
+  ❯ ./register.tsx hooks: session.start, session.measure, turn.start, turn.complete, session.compact, session.end, ui.close, command.run{command=guardian}, ui.render{component=AbovePrompt} (default matcher key: plugin), ui.render{component=Pane, requestId=context-guardian} (default matcher key: plugin)
+  ❯ ./register.tsx answers its own command: command.run{command=guardian}
+  ❯ ./register.tsx gating hook without .catch: session.compact
+  ❯ ./register.tsx gating hook without .catch: ui.close
+  ❯ ./register.tsx calls: $.clock.after (via startSaving), $.clock.every (via ensureClock, startSaving), $.clock.now, $.command.list (via readSetup), $.command.register, $.config.list (via readSetup), $.prompt.fill (via prepareHandoff), $.prompt.read (via prepareHandoff), $.session.id, $.session.usage, $.state.get, $.state.set, $.store.delete (via clearHistory), $.store.get (via readHistoryDoc), $.store.set (via saveHistoryNow), $.ui.copy (via exportHistoryNow), $.ui.open (via openPane), $.ui.panes, $.ui.resolve, $.ui.toast
+  ❯ ./register.tsx state writes: context-guardian.alert, context-guardian.autoCompact, context-guardian.budget, context-guardian.budgetAlerts, context-guardian.clockSeen, context-guardian.compactions, context-guardian.composition, context-guardian.context, context-guardian.costUsd, context-guardian.hidden, context-guardian.history, context-guardian.historyBroken, context-guardian.historyCleared, context-guardian.historyConfirm, context-guardian.historyExport, context-guardian.rateLimits, context-guardian.section, context-guardian.series, context-guardian.sessionId, context-guardian.setup, context-guardian.turns
+  ❯ ./register.tsx state reads: context-guardian.alert, context-guardian.autoCompact, context-guardian.budget, context-guardian.budgetAlerts, context-guardian.clockSeen, context-guardian.compactions, context-guardian.composition, context-guardian.context, context-guardian.costUsd, context-guardian.hidden, context-guardian.history, context-guardian.historyBroken, context-guardian.historyCleared, context-guardian.historyConfirm, context-guardian.historyExport, context-guardian.rateLimits, context-guardian.section, context-guardian.series, context-guardian.sessionId, context-guardian.setup, context-guardian.turns
+
+Provides:
+
+  ❯ modules: hooks/register.tsx
+
+Plugin directory checks for /repo/plugins/context-guardian. The plugin directory is the catalog that plugins are submitted to; this is a subset of what it runs.
+
+About these checks:
+
+  ❯ hooks/hooks.json names a hooks module (a code file listed under `modules`). The plugin directory has rules of its own for such code, and these checks apply none of them, so passing here does not mean the directory accepts the plugin. The developer portal's own validation applies those rules.
+
+These checks found nothing to report in what they looked at. The notes above say what they did not look at or apply.
+
+The directory also runs a safety scan and a policy review that this command does not.
+
+✔ Validation passed
+Validating marketplace manifest: /repo/.claude-plugin/marketplace.json
+
+Validating hooks: /repo/plugins/context-guardian/hooks/hooks.json
+
+  ❯ ./register.tsx hooks: session.start, session.measure, turn.start, turn.complete, session.compact, session.end, ui.close, command.run{command=guardian}, ui.render{component=AbovePrompt} (default matcher key: plugin), ui.render{component=Pane, requestId=context-guardian} (default matcher key: plugin)
+  ❯ ./register.tsx answers its own command: command.run{command=guardian}
+  ❯ ./register.tsx gating hook without .catch: session.compact
+  ❯ ./register.tsx gating hook without .catch: ui.close
+  ❯ ./register.tsx calls: $.clock.after (via startSaving), $.clock.every (via ensureClock, startSaving), $.clock.now, $.command.list (via readSetup), $.command.register, $.config.list (via readSetup), $.prompt.fill (via prepareHandoff), $.prompt.read (via prepareHandoff), $.session.id, $.session.usage, $.state.get, $.state.set, $.store.delete (via clearHistory), $.store.get (via readHistoryDoc), $.store.set (via saveHistoryNow), $.ui.copy (via exportHistoryNow), $.ui.open (via openPane), $.ui.panes, $.ui.resolve, $.ui.toast
+  ❯ ./register.tsx state writes: context-guardian.alert, context-guardian.autoCompact, context-guardian.budget, context-guardian.budgetAlerts, context-guardian.clockSeen, context-guardian.compactions, context-guardian.composition, context-guardian.context, context-guardian.costUsd, context-guardian.hidden, context-guardian.history, context-guardian.historyBroken, context-guardian.historyCleared, context-guardian.historyConfirm, context-guardian.historyExport, context-guardian.rateLimits, context-guardian.section, context-guardian.series, context-guardian.sessionId, context-guardian.setup, context-guardian.turns
+  ❯ ./register.tsx state reads: context-guardian.alert, context-guardian.autoCompact, context-guardian.budget, context-guardian.budgetAlerts, context-guardian.clockSeen, context-guardian.compactions, context-guardian.composition, context-guardian.context, context-guardian.costUsd, context-guardian.hidden, context-guardian.history, context-guardian.historyBroken, context-guardian.historyCleared, context-guardian.historyConfirm, context-guardian.historyExport, context-guardian.rateLimits, context-guardian.section, context-guardian.series, context-guardian.sessionId, context-guardian.setup, context-guardian.turns
+
+✔ Validation passed

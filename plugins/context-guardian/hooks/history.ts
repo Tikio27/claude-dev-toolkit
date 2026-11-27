@@ -8,10 +8,10 @@
 // Layout: ONE store key (`HISTORY_KEY`) holding `{ v, salt, records }`. Bounded: at most MAX_RECORDS records, the retention period,
 // and MAX_BYTES of JSON, far below the host's 4 MiB value limit. A record is replaced in place by its id (session + start), so
 // saving the same conversation again, after a reload or a restart of the save timer, never duplicates it.
-import type { GuardianBudget, HistoryDoc, HistoryEnd, HistoryRecord, HistorySummary } from '../types/index.d.ts'
+import type { GuardianBudget, HistoryDoc, HistoryEnd, HistoryRecord, HistorySummary } from '../types'
 export type { HistoryDoc, HistoryEnd, HistoryRecord, HistorySummary }
-import { activeOf } from './timer.ts'
-import { sha256Hex } from './hash.ts'
+import { activeOf } from './timer'
+import { sha256Hex } from './hash'
 
 export const HISTORY_KEY = 'history'
 export const HISTORY_VERSION = 1

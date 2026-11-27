@@ -2,7 +2,24 @@
 
 Portable, repository-aware session handoffs for Claude Code. `/session-handoff:handoff` records what the current session knows (task, progress, decisions, open questions, blockers, pending approvals, next steps, and test results with evidence) together with facts collected by script: branch, HEAD, upstream, in-progress merge or rebase, stashes, and changed files with line counts. `/session-handoff:resume` starts a fresh session from the latest handoff. It first checks whether the repository still matches the recorded state.
 
-**Version 0.2.0.** MIT licensed.
+**Version 0.2.1.** MIT licensed.
+
+## Install
+
+In Claude Code:
+
+```text
+/plugin install session-handoff --marketplace Tikio27/claude-dev-toolkit
+```
+
+Or from a shell:
+
+```bash
+claude plugin marketplace add Tikio27/claude-dev-toolkit
+claude plugin install session-handoff@claude-dev-toolkit
+```
+
+The shell commands were checked on Claude Code 2.1.332; the one-step `/plugin install … --marketplace` form is the one Claude Code's validator recommends and was not run.
 
 ## Requirements and validated scope
 

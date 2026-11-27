@@ -3,14 +3,14 @@
 // From the state Context Guardian already holds, say what is missing, out of date or misconfigured, and what to do about it.
 // Nothing here changes a figure, a threshold or an alert; it only explains. `warn` is something the person may want to act on;
 // `info` explains a state that is expected (for example right after a compaction) and resolves by itself.
-import type { GuardianConfig, GuardianContext, GuardianTurn, GuardianAutoCompact, GuardianComposition, GuardianCompaction, GuardianBudget, GuardianHistory } from '../types/index.d.ts'
-import { activeOf, elapsedOf, CLOCK_SLACK_MS } from './timer.ts'
-import { percentOf, sourceLabel } from './core.ts'
-import { compositionTotals } from './composition.ts'
-import { freshnessOf } from './provenance.ts'
-import { EN } from './messages-en.ts'
-import type { Messages } from './messages-en.ts'
-import { localizeWarning, reasonText } from './i18n.ts'
+import type { GuardianConfig, GuardianContext, GuardianTurn, GuardianAutoCompact, GuardianComposition, GuardianCompaction, GuardianBudget, GuardianHistory } from '../types'
+import { activeOf, elapsedOf, CLOCK_SLACK_MS } from './timer'
+import { percentOf, sourceLabel } from './core'
+import { compositionTotals } from './composition'
+import { freshnessOf } from './provenance'
+import { EN } from './messages-en'
+import type { Messages } from './messages-en'
+import { localizeWarning, reasonText } from './i18n'
 
 export type DiagnosticLevel = 'warn' | 'info'
 export type Diagnostic = { id: string; level: DiagnosticLevel; text: string; fix: string }

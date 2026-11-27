@@ -2,6 +2,22 @@
 
 All notable changes are recorded here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow [Semantic Versioning](https://semver.org/) (0.x: anything may still change).
 
+## [0.2.1] - 2026-11-27
+
+Prepares both plugins for the Claude plugin directory. No change in behaviour.
+
+### Changed
+- Context Guardian: relative imports between the hooks modules no longer carry a `.ts`/`.tsx` extension (`./core`, `../types`), the form Claude Code's module loader and its type check (`moduleResolution: bundler`) accept. `claude plugin validate --strict` failed on 0.2.0 with one `TS5097` warning per import; it now passes. Checked on Claude Code 2.1.332: strict validation, the 128 plugin-host tests, and a live session with `--plugin-dir` (all events registered, `/guardian` listed, no hook failed).
+- Node unit tests load the hooks through a test-only resolver (`test/support/ts-resolve.mjs`, passed with `--import` by `npm test`) that tries `.ts` and `.tsx` for an extensionless relative import. Production code never loads it.
+
+### Added
+- An icon for each plugin (`.claude-plugin/icon.png`, 1024 px; SVG sources in `docs/assets/icons/`).
+- An install section in each plugin's README.
+- `npm run validate:directory`: `claude plugin validate --strict` for each plugin, the check the directory asks for before a submission.
+
+### Fixed (tooling)
+- Release check: accepts the line `✔ These checks found nothing to report` that Claude Code 2.1.332 prints when a plugin's directory checks are clean (both plugins now have an icon). An entry listed under it is still refused.
+
 ## [0.2.0] - 2026-11-27
 
 First release after the private beta of `0.2.0-rc.3` (Claude Code 2.1.329 and 2.1.332, macOS, two of the maintainer's projects, real daily use; closed by owner decision). The plugins' behaviour is that of `0.2.0-rc.3`; this release adds licensing and identity metadata and corrects the tooling and documentation found in the beta.

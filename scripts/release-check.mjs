@@ -146,6 +146,8 @@ export function parseValidate(text) {
     if (/^ℹ Advice \(does not change the verdict\):$/.test(raw)) { cat = 'advice'; block = null; continue }
     if (/^About these checks:$/.test(raw)) { cat = 'about'; block = null; continue }
     if (/^Plugin directory checks for /.test(raw)) { cat = 'none'; block = null; continue }
+    // 2.1.332 prints this when the directory checks find nothing; any entry listed under it stays unaccepted (category 'clean').
+    if (/^✔ These checks found nothing to report$/.test(raw)) { cat = 'clean'; block = null; continue }
     if ((m = /^\s+❯ (.*)$/.exec(raw))) {
       const t = m[1].trim()
       if (INFO_ALLOW.some((re) => re.test(t))) { items.push({ category: 'info', text: t, pass }); continue }

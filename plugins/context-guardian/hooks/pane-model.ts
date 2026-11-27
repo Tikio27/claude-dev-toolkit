@@ -9,25 +9,25 @@
 // The header and the action row (Prepare handoff) are always the first rows, so
 // clipping at the bottom can never hide them. Every figure comes from helpers
 // in core.ts; no threshold, alert or compaction logic lives here.
-import type { GuardianConfig, GuardianContext, GuardianTurn, GuardianAutoCompact, GuardianRateLimit, GuardianCompaction, GuardianComposition, GuardianBudget, GuardianBudgetAlerts, GuardianBudgetConfig, GuardianHistory, GuardianHistoryExport } from '../types/index.d.ts'
-import { timerView, formatClock } from './timer.ts'
-import { DEFAULT_RETENTION_DAYS } from './history.ts'
-import { freshTokens } from './budget.ts'
+import type { GuardianConfig, GuardianContext, GuardianTurn, GuardianAutoCompact, GuardianRateLimit, GuardianCompaction, GuardianComposition, GuardianBudget, GuardianBudgetAlerts, GuardianBudgetConfig, GuardianHistory, GuardianHistoryExport } from '../types'
+import { timerView, formatClock } from './timer'
+import { DEFAULT_RETENTION_DAYS } from './history'
+import { freshTokens } from './budget'
 import {
   percentOf, levelFor, bandModel, compactProximity, autoCompactLine, compactionLine, sparkline, formatTokens, formatReset,
   limitLabel, totalInput, cacheHitPercent, tableHeader, turnRow, sourceLabel,
-} from './core.ts'
-import type { Level } from './core.ts'
-import { cellWidth, BUTTON_CHROME } from './view-model.ts'
-import { compositionTotals, usedRows } from './composition.ts'
-import { GLOSSARY_PARTS, glossaryFor } from './glossary.ts'
-import { messagesFor, reasonText } from './i18n.ts'
-import type { Lang, Messages } from './i18n.ts'
-import { setupPlan, configCommands } from './onboarding.ts'
-import type { OptionRow, OptionValue } from './onboarding.ts'
-import { metricStatuses, statusLine } from './provenance.ts'
-import { diagnose, ESTIMATE_GAP } from './diagnostics.ts'
-import type { Diagnostic } from './diagnostics.ts'
+} from './core'
+import type { Level } from './core'
+import { cellWidth, BUTTON_CHROME } from './view-model'
+import { compositionTotals, usedRows } from './composition'
+import { GLOSSARY_PARTS, glossaryFor } from './glossary'
+import { messagesFor, reasonText } from './i18n'
+import type { Lang, Messages } from './i18n'
+import { setupPlan, configCommands } from './onboarding'
+import type { OptionRow, OptionValue } from './onboarding'
+import { metricStatuses, statusLine } from './provenance'
+import { diagnose, ESTIMATE_GAP } from './diagnostics'
+import type { Diagnostic } from './diagnostics'
 
 export type PaneLayout = 'auto' | 'classic'
 /** The `pane_layout` option: `classic` keeps the pre-dashboard pane; anything else (or unset) is `auto`. */

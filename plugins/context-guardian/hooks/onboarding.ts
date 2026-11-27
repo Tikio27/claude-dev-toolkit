@@ -9,10 +9,10 @@
 // (pluginConfigs["<plugin>"].options), which applies to every project; project settings are not read for plugin options; a managed value is
 // locked. There is no scoped (per-project) write. So this module never writes: the preview says what to change and where, and the person
 // changes it in /config. Rows report the value with the default filled in, so "not set" cannot be told apart from "set to the default".
-import { DEFAULTS, normalizeConfig } from './core.ts'
-import { BUDGET_DEFAULTS, normalizeBudget } from './budget.ts'
-import { DEFAULT_RETENTION_DAYS, normalizeHistory } from './history.ts'
-import type { GuardianAutoCompact } from '../types/index.d.ts'
+import { DEFAULTS, normalizeConfig } from './core'
+import { BUDGET_DEFAULTS, normalizeBudget } from './budget'
+import { DEFAULT_RETENTION_DAYS, normalizeHistory } from './history'
+import type { GuardianAutoCompact } from '../types'
 
 export type OptionValue = string | number | boolean
 /** The manifest defaults (a test checks them against plugin.json). */

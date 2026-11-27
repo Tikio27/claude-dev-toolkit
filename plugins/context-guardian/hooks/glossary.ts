@@ -5,9 +5,9 @@
 // (calculation), how to read it (reading), what it cannot tell you (limits) and an example. `classes` are the provenance classes of
 // the figures it explains (see provenance.ts): OBSERVED, DERIVED, ESTIMATED; anything missing is UNAVAILABLE and shown as —.
 // The wording follows the code; a test checks the figures quoted here against the defaults.
-import type { Provenance } from './provenance.ts'
-import type { Lang } from './i18n.ts'
-import { GLOSSARY_ES } from './glossary-es.ts'
+import type { Provenance } from './provenance'
+import type { Lang } from './i18n'
+import { GLOSSARY_ES } from './glossary-es'
 
 export type GlossaryEntry = {
   title: string; terms: readonly string[]; classes: readonly Provenance[]

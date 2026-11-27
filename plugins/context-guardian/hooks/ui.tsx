@@ -4,9 +4,9 @@
 // surface supplies. No engine calls, no state; button actions are handed in.
 // Only elements every surface has (Box, Text, Button) are used.
 import type { BoxProps, ButtonProps, ElementConstructor, RenderSurface, TextProps } from 'claude-code'
-import type { BandButtonId, BandView } from './view-model.ts'
-import type { Level } from './core.ts'
-import type { PaneView, PaneAction, PaneSection } from './pane-model.ts'
+import type { BandButtonId, BandView } from './view-model'
+import type { Level } from './core'
+import type { PaneView, PaneAction, PaneSection } from './pane-model'
 
 export type BandElements = {
   Box: ElementConstructor<BoxProps>

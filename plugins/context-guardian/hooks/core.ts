@@ -1,9 +1,9 @@
 // Pure logic for Context Guardian: no engine calls, no I/O. Everything here is
 // a function of the figures Claude Code reports, so it is unit-tested with
 // node:test and reused unchanged by the hooks module.
-import type { GuardianConfig, GuardianContext, GuardianTurn, GuardianAlert, GuardianUsage, GuardianAutoCompact } from '../types/index.d.ts'
-import { EN } from './messages-en.ts'
-import type { Messages } from './messages-en.ts'
+import type { GuardianConfig, GuardianContext, GuardianTurn, GuardianAlert, GuardianUsage, GuardianAutoCompact } from '../types'
+import { EN } from './messages-en'
+import type { Messages } from './messages-en'
 // Text functions take the messages last (English by default), so every existing caller and the golden fixtures see the same output.
 const reasonOf = (reason: string, m: Messages): string => { const v = (m as Record<string, unknown>)[`reason.${reason}`]; return typeof v === 'string' ? v : reason }
 

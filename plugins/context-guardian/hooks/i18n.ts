@@ -3,9 +3,9 @@
 // The language is the `language` option (English by default), so it persists the way every option does: Claude Code keeps it in the user
 // settings and reloads the module when it changes. One function picks the messages for a language; a key the language lacks falls back to
 // English, so a missing translation can never break a screen. Business logic never checks the language: it receives a Messages object.
-import { EN } from './messages-en.ts'
-import type { Messages } from './messages-en.ts'
-import { ES } from './messages-es.ts'
+import { EN } from './messages-en'
+import type { Messages } from './messages-en'
+import { ES } from './messages-es'
 
 export type { Messages }
 export type Lang = 'en' | 'es'

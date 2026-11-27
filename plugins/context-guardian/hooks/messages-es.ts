@@ -3,7 +3,7 @@
 //
 // Terms: handoff = relevo, turn = turno, cache = caché, rate limits = límites de uso, compaction = compactación, fresh tokens = tokens nuevos.
 // CTX, AC, AC off, k, M, ≈ and — stay as symbols (band items are never wider than English, so a narrow Spanish band keeps what English keeps). Table headings keep their column widths (# 3, ent 6, sal 6, c.lect 7, c.escr 7, tasa 4, tiempo 6).
-import type { Messages } from './messages-en.ts'
+import type { Messages } from './messages-en'
 
 export const ES: Partial<Messages> = {
   // OK, ▲WARN and ✖CRIT stay as status codes (like CTX and AC): a wider word would push other band items out at narrow widths.

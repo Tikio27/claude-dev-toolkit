@@ -3,7 +3,7 @@ import { redactText } from './redact.mjs';
 
 export const META_OPEN = '<!-- session-handoff:meta ';
 export const META_CLOSE = ' -->';
-export const TOOL_VERSION = '0.2.0';
+export const TOOL_VERSION = '0.2.1';
 
 const esc = (s) => String(s).replace(/\|/g, '\\|').replace(/\n/g, ' ');
 const bullets = (items) => items.map((i) => `- ${i}`).join('\n');
