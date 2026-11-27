@@ -214,6 +214,8 @@ npm run bench          # Session Handoff script overhead
 
 These scripts start real sessions and **send model requests with your login**; they are not part of the release checks: `bash scripts/live-demo.sh`, `npm run guardian:ab`, `npm run guardian:faults`, `npm run guardian:ui`.
 
+The README's GIFs and screenshots come from `bash scripts/media/run.sh`, which records a real session (also with your login) and renders it; see [scripts/media/README.md](scripts/media/README.md).
+
 ## Docs
 
 - [Changelog](CHANGELOG.md)

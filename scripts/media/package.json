@@ -1,0 +1,12 @@
+{
+  "name": "claude-dev-toolkit-media",
+  "private": true,
+  "description": "Records the README demo GIFs and screenshots from a real Claude Code session. Not part of the plugins.",
+  "type": "module",
+  "devDependencies": {
+    "@xterm/xterm": "5.5.0",
+    "gifenc": "1.0.3",
+    "pngjs": "7.0.0",
+    "puppeteer-core": "23.11.1"
+  }
+}
