@@ -14,7 +14,7 @@ Two independent Claude Code extensions for session continuity and context visibi
 | | Verified | Not verified (do not assume it works) |
 |---|---|---|
 | Operating system | macOS | Linux, Windows |
-| Claude Code | **2.1.309** (the full `0.1.0` validation); **2.1.317** and **2.1.318** for vNext (tests, plugin validation, zero-request live sessions in an emulated terminal, a real-model check, install and uninstall from a local marketplace) | Any other version, including newer ones. The Mods API is early access and may change without notice. Updating an installed plugin; a hosted (git or remote) marketplace |
+| Claude Code | **2.1.309** (the full `0.1.0` validation); **2.1.317** and **2.1.318** for vNext (tests, plugin validation, zero-request live sessions in an emulated terminal, a real-model check, install and uninstall from a local marketplace) | Any other version, including newer ones. The Mods API is early access and may change without notice. Updating an installed plugin from a hosted marketplace (install from the GitHub marketplace was checked on 2.1.332) |
 | Surface | Terminal CLI (tested in an emulated terminal) | VS Code integrated terminal or native panel on any specific version (on 2.1.308 a pilot ran there; for vNext there is only a user-reported visual check whose version was not recorded), desktop app, headless/SDK for Context Guardian's UI |
 | Repositories | Small synthetic repositories (live); a 10,200-file repository, worktrees, detached HEAD, submodules, LFS pointers, unicode and symlinked paths (offline only) | Large monorepos (100k+ files), unusual worktree layouts, live worktree/submodule use |
 | Models | Haiku 5.5 throughout; one resume under Sonnet 4.5 | Others |
@@ -61,7 +61,17 @@ Details: [plugins/context-guardian/README.md](plugins/context-guardian/README.md
 
 ## Install and uninstall
 
-Clone a release tag and add the clone as a local marketplace (the verified path; adding the GitHub repository directly as a hosted marketplace has not been tested). Keep the clone unchanged afterwards: recent Claude Code versions read the plugins from it.
+Add this GitHub repository as a marketplace and install either plugin (checked on Claude Code 2.1.332: both plugins install at 0.2.0 and are enabled):
+
+```bash
+claude plugin marketplace add Tikio27/claude-dev-toolkit
+claude plugin install session-handoff@claude-dev-toolkit --scope user
+claude plugin install context-guardian@claude-dev-toolkit --scope user
+```
+
+The marketplace follows the `main` branch, which only receives released versions. To update later: `claude plugin marketplace update claude-dev-toolkit`, then `claude plugin update <plugin>@claude-dev-toolkit`.
+
+**Pinned to a release (local marketplace).** To stay on an exact tag, clone it and add the clone instead. Keep the clone unchanged afterwards: recent Claude Code versions read the plugins from it.
 
 ```bash
 git clone --branch v0.2.0 https://github.com/Tikio27/claude-dev-toolkit.git
@@ -100,7 +110,7 @@ Claude Code loads a mod's hooks only after you accept the workspace trust prompt
 
 Whether Claude Code asks before a handoff skill runs its script depends on your permission mode. In modes that ask, it asks each time. **In auto mode the command was observed to run with no permission dialog** (Claude Code 2.1.309, one run), so do not count on an approval prompt. This toolkit never pre-approves anything. Both skills are marked `disable-model-invocation: true` (verified on Claude Code 2.1.309, 2.1.317 and 2.1.318): only you can start them, by typing `/session-handoff:handoff` or `/session-handoff:resume`, or by pressing Context Guardian's **Prepare handoff** button and then Enter. If the model tries to start one with its Skill tool, the engine refuses with an error. **Limits of this control:** it does not stop the model from running the same script directly with a shell command (the refusal message tells it not to, but that is an instruction, not enforcement); once you start a handoff, the model runs the command itself; and it is not an access control for files. Treat it as a guard against accidental, model-initiated handoffs.
 
-In modes that ask, you can stop the prompts for just the two subcommands that write and read handoffs with two exact rules. **Use the path the skill actually runs, which is not always the `installPath` in the plugin registry.** On Claude Code 2.1.317 and 2.1.318, with the marketplace added from a local folder, the skill runs the script from that folder (`<folder>/plugins/session-handoff/scripts/handoff.mjs`); rules with the `installPath` (the cache copy) never match, so you keep being asked. To find the path, start `/session-handoff:handoff` once in a mode that asks and copy the quoted path from the dialog; answer **1. Yes** once or **No**, and never "Yes, and don't ask again for: node \*" (it adds a broad rule) or "Yes, and switch to auto mode" (later commands, handoffs included, may then run with no dialog). Then:
+In modes that ask, you can stop the prompts for just the two subcommands that write and read handoffs with two exact rules. **Use the path the skill actually runs, which is not always the `installPath` in the plugin registry.** On Claude Code 2.1.317 and 2.1.318, with the marketplace added from a local folder, the skill runs the script from that folder (`<folder>/plugins/session-handoff/scripts/handoff.mjs`); rules with the `installPath` (the cache copy) never match, so you keep being asked. With the marketplace added from GitHub the path has not been observed. In every case, to find the path, start `/session-handoff:handoff` once in a mode that asks and copy the quoted path from the dialog; answer **1. Yes** once or **No**, and never "Yes, and don't ask again for: node \*" (it adds a broad rule) or "Yes, and switch to auto mode" (later commands, handoffs included, may then run with no dialog). Then:
 
 ```json
 { "permissions": { "allow": [
