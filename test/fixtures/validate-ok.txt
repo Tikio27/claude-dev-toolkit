@@ -1,0 +1,87 @@
+
+
+Validating plugin manifest: /repo/plugins/session-handoff/.claude-plugin/plugin.json
+
+⚠ Found 1 warning:
+
+  ❯ author: No author information provided. Consider adding author details for plugin attribution
+
+Plugin directory checks for /repo/plugins/session-handoff. The plugin directory is the catalog that plugins are submitted to; this is a subset of what it runs.
+
+✘ Found 1 problem the plugin directory refuses a submission for:
+
+  ❯ LICENSE: License missing (LICENSE_MISSING). This plugin has no LICENSE file and plugin.json has no `license`. The directory requires one of them.
+    Fix: Add a LICENSE file to the plugin folder, or set `license` (an SPDX id) in plugin.json. A LICENSE at the repository root also counts for a plugin in a sub-folder.
+
+⚠ Found 1 plugin directory warning:
+
+  ❯ .claude-plugin/plugin.json icon: No icon (ICON_MISSING). No icon found in the plugin. The validator looked for `icon` in plugin.json and for a file at .claude-plugin/icon.png or .svg, assets/icon.png or .svg, or a similar path.
+    Fix: Add a square PNG to the plugin folder at .claude-plugin/icon.png, or set `icon` in plugin.json to the path of a square PNG or JPEG in the plugin: 512 to 2048 px on each side, under 2 MB. SVG and WebP are not accepted. That file may become the listing icon only once: the first time the plugin is saved or submitted in the developer portal. Adding or changing it later does not change the icon.
+
+About these checks:
+
+  ❯ The repository root was taken to be /repo, the nearest parent folder with a .git folder or file. No license file that counts (a regular file with one of the file names the plugin directory accepts) was found there either. For a plugin submitted from a git repository, the repository root is the top folder of that repository, with only what is committed there, so check that the folder named above is that top folder.
+
+These plugin directory checks do not change the result below. To fail on problems the directory refuses a submission for, run this command with --profile directory.
+
+The directory also runs a safety scan and a policy review that this command does not.
+
+ℹ Advice (does not change the verdict):
+
+  ❯ /repo/plugins/session-handoff/README.md: This README has no line that installs "session-handoff" from a marketplace. Add the install line, which works in one step on Claude Code 2.1.275 or later. Validate the folder that holds its marketplace.json to have <owner>/<repo> filled in, and the name its marketplace lists it under.
+      /plugin install session-handoff --marketplace <owner>/<repo>
+
+✔ Validation passed with warnings
+Validating plugin manifest: /repo/plugins/context-guardian/.claude-plugin/plugin.json
+
+⚠ Found 1 warning:
+
+  ❯ author: No author information provided. Consider adding author details for plugin attribution
+
+  ❯ types ./types/index.d.ts declares on $: nothing (no EngineInterface member)
+  ❯ types ./types/index.d.ts declares state: context-guardian.context, context-guardian.series, context-guardian.turns, context-guardian.turnCount, context-guardian.alert, context-guardian.rateLimits, context-guardian.costUsd, context-guardian.compactions, context-guardian.hidden, context-guardian.autoCompact
+
+Validating hooks: /repo/plugins/context-guardian/hooks/hooks.json
+
+  ❯ ./register.tsx hooks: session.start, session.measure, turn.complete, session.compact, session.end, command.run{command=guardian}, ui.render{component=AbovePrompt}, ui.render{component=Pane, requestId=context-guardian}
+  ❯ ./register.tsx answers its own command: command.run{command=guardian}
+  ❯ ./register.tsx gating hook without .catch: session.compact
+  ❯ ./register.tsx calls: $.clock.now, $.command.register, $.prompt.fill (via prepareHandoff), $.prompt.read (via prepareHandoff), $.session.usage, $.state.get, $.state.set, $.ui.open (via openPane), $.ui.resolve, $.ui.toast
+  ❯ ./register.tsx state writes: context-guardian.alert, context-guardian.autoCompact, context-guardian.compactions, context-guardian.context, context-guardian.costUsd, context-guardian.hidden, context-guardian.rateLimits, context-guardian.series, context-guardian.turnCount, context-guardian.turns
+  ❯ ./register.tsx state reads: context-guardian.alert, context-guardian.autoCompact, context-guardian.compactions, context-guardian.context, context-guardian.costUsd, context-guardian.hidden, context-guardian.rateLimits, context-guardian.series, context-guardian.turnCount, context-guardian.turns
+
+Plugin directory checks for /repo/plugins/context-guardian. The plugin directory is the catalog that plugins are submitted to; this is a subset of what it runs.
+
+✘ Found 1 problem the plugin directory refuses a submission for:
+
+  ❯ LICENSE: License missing (LICENSE_MISSING). This plugin has no LICENSE file and plugin.json has no `license`. The directory requires one of them.
+    Fix: Add a LICENSE file to the plugin folder, or set `license` (an SPDX id) in plugin.json. A LICENSE at the repository root also counts for a plugin in a sub-folder.
+
+⚠ Found 1 plugin directory warning:
+
+  ❯ .claude-plugin/plugin.json icon: No icon (ICON_MISSING). No icon found in the plugin. The validator looked for `icon` in plugin.json and for a file at .claude-plugin/icon.png or .svg, assets/icon.png or .svg, or a similar path.
+    Fix: Add a square PNG to the plugin folder at .claude-plugin/icon.png, or set `icon` in plugin.json to the path of a square PNG or JPEG in the plugin: 512 to 2048 px on each side, under 2 MB. SVG and WebP are not accepted. That file may become the listing icon only once: the first time the plugin is saved or submitted in the developer portal. Adding or changing it later does not change the icon.
+
+About these checks:
+
+  ❯ The repository root was taken to be /repo, the nearest parent folder with a .git folder or file. No license file that counts (a regular file with one of the file names the plugin directory accepts) was found there either. For a plugin submitted from a git repository, the repository root is the top folder of that repository, with only what is committed there, so check that the folder named above is that top folder.
+  ❯ hooks/hooks.json names a hooks module (a code file listed under `modules`). The plugin directory has rules of its own for such code, and these checks apply none of them, so passing here does not mean the directory accepts the plugin. The developer portal's own validation applies those rules.
+
+These plugin directory checks do not change the result below. To fail on problems the directory refuses a submission for, run this command with --profile directory.
+
+The directory also runs a safety scan and a policy review that this command does not.
+
+ℹ Advice (does not change the verdict):
+
+  ❯ /repo/plugins/context-guardian/README.md: This README has no line that installs "context-guardian" from a marketplace. Add the install line, which works in one step on Claude Code 2.1.275 or later. Validate the folder that holds its marketplace.json to have <owner>/<repo> filled in, and the name its marketplace lists it under.
+      /plugin install context-guardian --marketplace <owner>/<repo>
+
+✔ Validation passed with warnings
+Validating marketplace manifest: /repo/.claude-plugin/marketplace.json
+
+⚠ Found 2 warnings:
+
+  ❯ plugins[0] plugin.json → author: No author information provided. Consider adding author details for plugin attribution
+  ❯ plugins[1] plugin.json → author: No author information provided. Consider adding author details for plugin attribution
+
+✔ Validation passed with warnings

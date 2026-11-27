@@ -1,0 +1,22 @@
+{
+  "name": "claude-dev-toolkit",
+  "owner": {
+    "name": "Tikio27",
+    "url": "https://github.com/Tikio27"
+  },
+  "metadata": {
+    "description": "Project-agnostic Claude Code extensions for session continuity and context efficiency."
+  },
+  "plugins": [
+    {
+      "name": "session-handoff",
+      "source": "./plugins/session-handoff",
+      "description": "Portable, repository-aware session handoffs with drift detection on resume."
+    },
+    {
+      "name": "context-guardian",
+      "source": "./plugins/context-guardian",
+      "description": "Context-window and token visibility band, threshold alerts, per-turn pane and a manual handoff button. Session-only, no model calls."
+    }
+  ]
+}

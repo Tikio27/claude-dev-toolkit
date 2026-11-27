@@ -1,0 +1,25 @@
+{
+  "name": "context-guardian",
+  "version": "0.2.0",
+  "author": { "name": "Tikio27", "url": "https://github.com/Tikio27" },
+  "license": "MIT",
+  "description": "Context-window and token visibility: an always-on usage band, threshold alerts, an optional per-turn pane with a session timer, a manual handoff button and opt-in local session history. No model calls.",
+  "keywords": ["context", "tokens", "cache", "handoff"],
+  "types": "./types/index.d.ts",
+  "userConfig": {
+    "warn_percent": { "type": "number", "title": "Warning threshold (%)", "description": "Context fill at which the band turns yellow and one alert is shown.", "default": 60, "min": 1, "max": 99 },
+    "critical_percent": { "type": "number", "title": "Critical threshold (%)", "description": "Context fill at which the band turns red and one alert recommends a handoff. Must be above the warning threshold.", "default": 80, "min": 1, "max": 99 },
+    "show_band": { "type": "boolean", "title": "Show usage band", "description": "Show the one-line context band above the prompt.", "default": true },
+    "history_turns": { "type": "number", "title": "Turns kept in the pane", "description": "Per-turn rows kept in memory for this session (1-500).", "default": 50, "min": 1, "max": 500 },
+    "handoff_command": { "type": "string", "title": "Handoff command", "description": "Slash command the Prepare handoff button puts in an empty prompt box. Empty hides the button.", "default": "/session-handoff:handoff" },
+    "band_layout": { "type": "string", "title": "Band layout", "description": "auto adapts the band to the available width; compact always shows only the essentials; minimal is plain ASCII text without colour (stable fallback).", "options": ["auto", "compact", "minimal"], "default": "auto" },
+    "pane_layout": { "type": "string", "title": "Pane layout", "description": "auto is the dashboard (adapts to the available width and rows, keeps Prepare handoff in the first rows, closes with Escape); classic is the earlier single-list pane.", "options": ["auto", "classic"], "default": "auto" },
+    "alert_basis": { "type": "string", "title": "Alert basis", "description": "What the warning and critical thresholds measure: the auto-compact threshold Claude Code reports (falling back to the model window when none is available), or always the model window.", "options": ["auto-compact", "window"], "default": "auto-compact" },
+    "alert_context_tokens": { "type": "number", "title": "Context token alert (tokens)", "description": "One alert when the measured context reaches this many tokens. 0 = off. Separate from the percent thresholds; re-arms after the context falls about 10% below.", "default": 0, "min": 0, "max": 1000000000 },
+    "alert_session_tokens": { "type": "number", "title": "Session token alert (tokens)", "description": "One alert when the observed fresh tokens (input + cache write + output, cache reads excluded) reach this. 0 = off. Observed since Context Guardian started or was reset; not billing.", "default": 0, "min": 0, "max": 1000000000 },
+    "language": { "type": "string", "title": "Language", "description": "Language of the band, the pane, alerts and help: en (English) or es (Español). Kept in your user settings like every option, so it applies to every project.", "options": ["en", "es"], "default": "en" },
+    "alert_compactions": { "type": "number", "title": "Compaction count alert", "description": "One alert when this many compactions have been observed since Context Guardian started or was reset. 0 = off.", "default": 3, "min": 0, "max": 99 },
+    "history_enabled": { "type": "boolean", "title": "Keep session history", "description": "Off by default. On: per conversation, Context Guardian saves elapsed and active time, turn count, token sums and compactions (never prompts, responses, file names or paths) in its own store file in your Claude Code configuration folder. Applies to every project. View, export (to the clipboard) or clear it with /guardian history.", "default": false },
+    "history_days": { "type": "number", "title": "History retention (days)", "description": "Saved conversations older than this are deleted (1-365; at most 200 conversations are kept in all).", "default": 30, "min": 1, "max": 365 }
+  }
+}

@@ -1,0 +1,189 @@
+
+
+Validating plugin manifest: /repo/plugins/session-handoff/.claude-plugin/plugin.json
+
+Provides:
+
+  ❯ skills: session-handoff:handoff
+  ❯ skills: session-handoff:resume
+
+Hosts not read for: skills (2)
+
+Plugin directory checks for /repo/plugins/session-handoff. The plugin directory is the catalog that plugins are submitted to; this is a subset of what it runs.
+
+⚠ Found 1 plugin directory warning:
+
+  ❯ .claude-plugin/plugin.json icon: No icon (ICON_MISSING). No icon found in the plugin. The validator looked for `icon` in plugin.json and for a file at .claude-plugin/icon.png or .svg, assets/icon.png or .svg, or a similar path.
+    Fix: Add a square PNG to the plugin folder at .claude-plugin/icon.png, or set `icon` in plugin.json to the path of a square PNG or JPEG in the plugin: 512 to 2048 px on each side, under 2 MB. SVG and WebP are not accepted. That file may become the listing icon only once: the first time the plugin is saved or submitted in the developer portal. Adding or changing it later does not change the icon.
+
+These plugin directory checks do not change the result below.
+
+The directory also runs a safety scan and a policy review that this command does not.
+
+ℹ Advice (does not change the verdict):
+
+  ❯ /repo/plugins/session-handoff/README.md: This README has no line that installs "session-handoff" from a marketplace. Add the install line, which works in one step on Claude Code 2.1.275 or later. Validate the folder that holds its marketplace.json to have <owner>/<repo> filled in, and the name its marketplace lists it under.
+      /plugin install session-handoff --marketplace <owner>/<repo>
+
+✔ Validation passed
+Validating plugin manifest: /repo/plugins/context-guardian/.claude-plugin/plugin.json
+
+  ❯ types ./types/index.d.ts declares on $: nothing (no EngineInterface member)
+  ❯ types ./types/index.d.ts declares state: context-guardian.context, context-guardian.series, context-guardian.turns, context-guardian.turnCount, context-guardian.alert, context-guardian.rateLimits, context-guardian.costUsd, context-guardian.compactions, context-guardian.hidden, context-guardian.autoCompact, context-guardian.section, context-guardian.composition, context-guardian.budget, context-guardian.budgetAlerts, context-guardian.setup, context-guardian.sessionId, context-guardian.clockSeen, context-guardian.history, context-guardian.historyConfirm, context-guardian.historyCleared, context-guardian.historyBroken, context-guardian.historyExport
+
+Validating hooks: /repo/plugins/context-guardian/hooks/hooks.json
+
+  ❯ ./register.tsx hooks: session.start, session.measure, turn.start, turn.complete, session.compact, session.end, ui.close, command.run{command=guardian}, ui.render{component=AbovePrompt} (default matcher key: plugin), ui.render{component=Pane, requestId=context-guardian} (default matcher key: plugin)
+  ❯ ./register.tsx answers its own command: command.run{command=guardian}
+  ❯ ./register.tsx gating hook without .catch: session.compact
+  ❯ ./register.tsx gating hook without .catch: ui.close
+  ❯ ./register.tsx calls: $.clock.after (via startSaving), $.clock.every (via ensureClock, startSaving), $.clock.now, $.command.list (via readSetup), $.command.register, $.config.list (via readSetup), $.prompt.fill (via prepareHandoff), $.prompt.read (via prepareHandoff), $.session.id, $.session.usage, $.state.get, $.state.set, $.store.delete (via clearHistory), $.store.get (via readHistoryDoc), $.store.set (via saveHistoryNow), $.ui.copy (via exportHistoryNow), $.ui.open (via openPane), $.ui.panes, $.ui.resolve, $.ui.toast
+  ❯ ./register.tsx state writes: context-guardian.alert, context-guardian.autoCompact, context-guardian.budget, context-guardian.budgetAlerts, context-guardian.clockSeen, context-guardian.compactions, context-guardian.composition, context-guardian.context, context-guardian.costUsd, context-guardian.hidden, context-guardian.history, context-guardian.historyBroken, context-guardian.historyCleared, context-guardian.historyConfirm, context-guardian.historyExport, context-guardian.rateLimits, context-guardian.section, context-guardian.series, context-guardian.sessionId, context-guardian.setup, context-guardian.turns
+  ❯ ./register.tsx state reads: context-guardian.alert, context-guardian.autoCompact, context-guardian.budget, context-guardian.budgetAlerts, context-guardian.clockSeen, context-guardian.compactions, context-guardian.composition, context-guardian.context, context-guardian.costUsd, context-guardian.hidden, context-guardian.history, context-guardian.historyBroken, context-guardian.historyCleared, context-guardian.historyConfirm, context-guardian.historyExport, context-guardian.rateLimits, context-guardian.section, context-guardian.series, context-guardian.sessionId, context-guardian.setup, context-guardian.turns
+
+Validating hooks: /repo/plugins/context-guardian/hooks/budget.ts
+
+⚠ Found 3 warnings:
+
+  ❯ line 14, column 30: error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+  ❯ line 15, column 32: error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+  ❯ line 16, column 20: error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+
+Validating hooks: /repo/plugins/context-guardian/hooks/core.ts
+
+⚠ Found 1 warning:
+
+  ❯ line 5, column 20: error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+
+Validating hooks: /repo/plugins/context-guardian/hooks/diagnostics.ts
+
+⚠ Found 6 warnings:
+
+  ❯ line 7, column 53: error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+  ❯ line 8, column 40: error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+  ❯ line 9, column 35: error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+  ❯ line 10, column 29: error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+  ❯ line 11, column 20: error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+  ❯ line 13, column 45: error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+
+Validating hooks: /repo/plugins/context-guardian/hooks/export.ts
+
+⚠ Found 1 warning:
+
+  ❯ line 9, column 33: error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+
+Validating hooks: /repo/plugins/context-guardian/hooks/glossary.ts
+
+⚠ Found 1 warning:
+
+  ❯ line 10, column 29: error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+
+Validating hooks: /repo/plugins/context-guardian/hooks/history.ts
+
+⚠ Found 2 warnings:
+
+  ❯ line 13, column 26: error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+  ❯ line 14, column 27: error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+
+Validating hooks: /repo/plugins/context-guardian/hooks/i18n.ts
+
+⚠ Found 2 warnings:
+
+  ❯ line 6, column 20: error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+  ❯ line 8, column 20: error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+
+Validating hooks: /repo/plugins/context-guardian/hooks/onboarding.ts
+
+⚠ Found 3 warnings:
+
+  ❯ line 12, column 43: error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+  ❯ line 13, column 50: error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+  ❯ line 14, column 58: error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+
+Validating hooks: /repo/plugins/context-guardian/hooks/pane-model.ts
+
+⚠ Found 11 warnings:
+
+  ❯ line 13, column 40: error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+  ❯ line 14, column 40: error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+  ❯ line 15, column 29: error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+  ❯ line 19, column 8: error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+  ❯ line 21, column 42: error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+  ❯ line 22, column 45: error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+  ❯ line 23, column 45: error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+  ❯ line 24, column 41: error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+  ❯ line 26, column 43: error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+  ❯ line 28, column 44: error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+  ❯ line 29, column 40: error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+
+Validating hooks: /repo/plugins/context-guardian/hooks/provenance.ts
+
+⚠ Found 4 warnings:
+
+  ❯ line 20, column 27: error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+  ❯ line 21, column 62: error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+  ❯ line 22, column 20: error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+  ❯ line 24, column 28: error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+
+Validating hooks: /repo/plugins/context-guardian/hooks/register.tsx
+
+⚠ Found 12 warnings:
+
+  ❯ line 23, column 8: error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+  ❯ line 24, column 58: error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+  ❯ line 26, column 28: error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+  ❯ line 27, column 56: error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+  ❯ line 28, column 40: error TS5097: An import path can only end with a '.tsx' extension when 'allowImportingTsExtensions' is enabled.
+  ❯ line 29, column 54: error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+  ❯ line 30, column 34: error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+  ❯ line 31, column 33: error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+  ❯ line 32, column 166: error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+  ❯ line 35, column 65: error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+  ❯ line 36, column 76: error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+  ❯ line 37, column 173: error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+
+Validating hooks: /repo/plugins/context-guardian/hooks/view-model.ts
+
+⚠ Found 2 warnings:
+
+  ❯ line 12, column 20: error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+  ❯ line 14, column 98: error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+
+Provides:
+
+  ❯ modules: hooks/register.tsx
+
+Plugin directory checks for /repo/plugins/context-guardian. The plugin directory is the catalog that plugins are submitted to; this is a subset of what it runs.
+
+⚠ Found 1 plugin directory warning:
+
+  ❯ .claude-plugin/plugin.json icon: No icon (ICON_MISSING). No icon found in the plugin. The validator looked for `icon` in plugin.json and for a file at .claude-plugin/icon.png or .svg, assets/icon.png or .svg, or a similar path.
+    Fix: Add a square PNG to the plugin folder at .claude-plugin/icon.png, or set `icon` in plugin.json to the path of a square PNG or JPEG in the plugin: 512 to 2048 px on each side, under 2 MB. SVG and WebP are not accepted. That file may become the listing icon only once: the first time the plugin is saved or submitted in the developer portal. Adding or changing it later does not change the icon.
+
+About these checks:
+
+  ❯ hooks/hooks.json names a hooks module (a code file listed under `modules`). The plugin directory has rules of its own for such code, and these checks apply none of them, so passing here does not mean the directory accepts the plugin. The developer portal's own validation applies those rules.
+
+These plugin directory checks do not change the result below.
+
+The directory also runs a safety scan and a policy review that this command does not.
+
+ℹ Advice (does not change the verdict):
+
+  ❯ /repo/plugins/context-guardian/README.md: This README has no line that installs "context-guardian" from a marketplace. Add the install line, which works in one step on Claude Code 2.1.275 or later. Validate the folder that holds its marketplace.json to have <owner>/<repo> filled in, and the name its marketplace lists it under.
+      /plugin install context-guardian --marketplace <owner>/<repo>
+
+✔ Validation passed with warnings
+Validating marketplace manifest: /repo/.claude-plugin/marketplace.json
+
+Validating hooks: /repo/plugins/context-guardian/hooks/hooks.json
+
+  ❯ ./register.tsx hooks: session.start, session.measure, turn.start, turn.complete, session.compact, session.end, ui.close, command.run{command=guardian}, ui.render{component=AbovePrompt} (default matcher key: plugin), ui.render{component=Pane, requestId=context-guardian} (default matcher key: plugin)
+  ❯ ./register.tsx answers its own command: command.run{command=guardian}
+  ❯ ./register.tsx gating hook without .catch: session.compact
+  ❯ ./register.tsx gating hook without .catch: ui.close
+  ❯ ./register.tsx calls: $.clock.after (via startSaving), $.clock.every (via ensureClock, startSaving), $.clock.now, $.command.list (via readSetup), $.command.register, $.config.list (via readSetup), $.prompt.fill (via prepareHandoff), $.prompt.read (via prepareHandoff), $.session.id, $.session.usage, $.state.get, $.state.set, $.store.delete (via clearHistory), $.store.get (via readHistoryDoc), $.store.set (via saveHistoryNow), $.ui.copy (via exportHistoryNow), $.ui.open (via openPane), $.ui.panes, $.ui.resolve, $.ui.toast
+  ❯ ./register.tsx state writes: context-guardian.alert, context-guardian.autoCompact, context-guardian.budget, context-guardian.budgetAlerts, context-guardian.clockSeen, context-guardian.compactions, context-guardian.composition, context-guardian.context, context-guardian.costUsd, context-guardian.hidden, context-guardian.history, context-guardian.historyBroken, context-guardian.historyCleared, context-guardian.historyConfirm, context-guardian.historyExport, context-guardian.rateLimits, context-guardian.section, context-guardian.series, context-guardian.sessionId, context-guardian.setup, context-guardian.turns
+  ❯ ./register.tsx state reads: context-guardian.alert, context-guardian.autoCompact, context-guardian.budget, context-guardian.budgetAlerts, context-guardian.clockSeen, context-guardian.compactions, context-guardian.composition, context-guardian.context, context-guardian.costUsd, context-guardian.hidden, context-guardian.history, context-guardian.historyBroken, context-guardian.historyCleared, context-guardian.historyConfirm, context-guardian.historyExport, context-guardian.rateLimits, context-guardian.section, context-guardian.series, context-guardian.sessionId, context-guardian.setup, context-guardian.turns
+
+✔ Validation passed

@@ -1,0 +1,25 @@
+{
+  "name": "claude-dev-toolkit",
+  "version": "0.2.0",
+  "author": "Tikio27 (https://github.com/Tikio27)",
+  "license": "MIT",
+  "private": true,
+  "description": "Project-agnostic Claude Code extensions: Session Handoff (plugin) and Context Guardian (mod).",
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "test": "node --test \"plugins/*/test/*.test.mjs\" \"test/*.test.mjs\"",
+    "test:mod": "claude plugin test plugins/context-guardian",
+    "test:all": "npm test && npm run test:mod",
+    "validate": "claude plugin validate plugins/session-handoff && claude plugin validate plugins/context-guardian && claude plugin validate .",
+    "release-check": "node scripts/release-check.mjs",
+    "release-check:snapshot": "node scripts/release-check.mjs --snapshot",
+    "demo": "bash scripts/demo.sh",
+    "bench": "node scripts/bench.mjs",
+    "guardian:ab": "node scripts/guardian-ab.mjs",
+    "guardian:faults": "node scripts/guardian-faults.mjs",
+    "guardian:ui": "python3 scripts/guardian-live-ui.py"
+  }
+}

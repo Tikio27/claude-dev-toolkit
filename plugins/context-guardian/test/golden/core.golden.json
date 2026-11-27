@@ -1,0 +1,790 @@
+{
+ "normalizeConfig": [
+  {
+   "config": {
+    "warnPercent": 60,
+    "criticalPercent": 80,
+    "showBand": true,
+    "historyTurns": 50,
+    "handoffCommand": "/session-handoff:handoff",
+    "alertBasis": "auto-compact"
+   },
+   "warnings": []
+  },
+  {
+   "config": {
+    "warnPercent": 60,
+    "criticalPercent": 80,
+    "showBand": true,
+    "historyTurns": 50,
+    "handoffCommand": "/session-handoff:handoff",
+    "alertBasis": "auto-compact"
+   },
+   "warnings": []
+  },
+  {
+   "config": {
+    "warnPercent": 50,
+    "criticalPercent": 70,
+    "showBand": true,
+    "historyTurns": 50,
+    "handoffCommand": "/session-handoff:handoff",
+    "alertBasis": "auto-compact"
+   },
+   "warnings": []
+  },
+  {
+   "config": {
+    "warnPercent": 60,
+    "criticalPercent": 80,
+    "showBand": true,
+    "historyTurns": 50,
+    "handoffCommand": "/session-handoff:handoff",
+    "alertBasis": "auto-compact"
+   },
+   "warnings": [
+    "warn_percent (85) must be below critical_percent (80); using 60/80"
+   ]
+  },
+  {
+   "config": {
+    "warnPercent": 60,
+    "criticalPercent": 80,
+    "showBand": true,
+    "historyTurns": 50,
+    "handoffCommand": "/session-handoff:handoff",
+    "alertBasis": "auto-compact"
+   },
+   "warnings": [
+    "warn_percent must be between 1 and 99; using 60"
+   ]
+  },
+  {
+   "config": {
+    "warnPercent": 60,
+    "criticalPercent": 80,
+    "showBand": true,
+    "historyTurns": 50,
+    "handoffCommand": "/session-handoff:handoff",
+    "alertBasis": "auto-compact"
+   },
+   "warnings": [
+    "critical_percent must be between 1 and 99; using 80"
+   ]
+  },
+  {
+   "config": {
+    "warnPercent": 60,
+    "criticalPercent": 80,
+    "showBand": true,
+    "historyTurns": 50,
+    "handoffCommand": "/session-handoff:handoff",
+    "alertBasis": "auto-compact"
+   },
+   "warnings": [
+    "history_turns must be an integer from 1 to 500; using 50"
+   ]
+  },
+  {
+   "config": {
+    "warnPercent": 60,
+    "criticalPercent": 80,
+    "showBand": true,
+    "historyTurns": 50,
+    "handoffCommand": "",
+    "alertBasis": "auto-compact"
+   },
+   "warnings": []
+  },
+  {
+   "config": {
+    "warnPercent": 60,
+    "criticalPercent": 80,
+    "showBand": true,
+    "historyTurns": 50,
+    "handoffCommand": "",
+    "alertBasis": "auto-compact"
+   },
+   "warnings": [
+    "handoff_command must be a single-line slash command; handoff button disabled"
+   ]
+  },
+  {
+   "config": {
+    "warnPercent": 60,
+    "criticalPercent": 80,
+    "showBand": true,
+    "historyTurns": 50,
+    "handoffCommand": "/session-handoff:handoff",
+    "alertBasis": "window"
+   },
+   "warnings": []
+  },
+  {
+   "config": {
+    "warnPercent": 60,
+    "criticalPercent": 80,
+    "showBand": true,
+    "historyTurns": 50,
+    "handoffCommand": "/session-handoff:handoff",
+    "alertBasis": "auto-compact"
+   },
+   "warnings": [
+    "alert_basis must be \"auto-compact\" or \"window\"; using auto-compact"
+   ]
+  }
+ ],
+ "levelFor": {
+  "default": [
+   "unknown",
+   "ok",
+   "ok",
+   "warn",
+   "warn",
+   "warn",
+   "warn",
+   "warn",
+   "critical",
+   "critical",
+   "critical"
+  ],
+  "c4050": [
+   "unknown",
+   "ok",
+   "critical",
+   "critical",
+   "critical",
+   "critical",
+   "critical",
+   "critical",
+   "critical",
+   "critical",
+   "critical"
+  ]
+ },
+ "percentOf": [
+  null,
+  null,
+  null,
+  25,
+  26,
+  null,
+  null
+ ],
+ "parseAutoCompact": {
+  "ok": {
+   "state": "on",
+   "threshold": 67000,
+   "compactWindow": 100000,
+   "source": "env",
+   "forWindow": 1000000
+  },
+  "off": {
+   "state": "off",
+   "source": "settings",
+   "forWindow": 1000000
+  },
+  "noFlag": {
+   "state": "unavailable",
+   "reason": "auto-compaction status not reported",
+   "forWindow": 1000000
+  },
+  "noThreshold": {
+   "state": "unavailable",
+   "reason": "no threshold reported",
+   "forWindow": 1000000
+  },
+  "zero": {
+   "state": "unavailable",
+   "reason": "no threshold reported",
+   "forWindow": 1000000
+  },
+  "negative": {
+   "state": "unavailable",
+   "reason": "no threshold reported",
+   "forWindow": 1000000
+  },
+  "string": {
+   "state": "unavailable",
+   "reason": "no threshold reported",
+   "forWindow": 1000000
+  },
+  "aboveRaw": {
+   "state": "unavailable",
+   "reason": "threshold above its compaction window",
+   "forWindow": 1000000
+  },
+  "aboveWindow": {
+   "state": "unavailable",
+   "reason": "threshold above the model window",
+   "forWindow": 200000
+  },
+  "modelDefault": {
+   "state": "on",
+   "threshold": 967000,
+   "compactWindow": 1000000,
+   "source": "model-default",
+   "forWindow": 1000000
+  }
+ },
+ "proximity": [
+  {
+   "prox": 49,
+   "eff": {
+    "pct": 49,
+    "basis": "auto-compact",
+    "prox": 49
+   },
+   "effWin": {
+    "pct": 3,
+    "basis": "window",
+    "prox": 49
+   },
+   "measures": {
+    "all": {
+     "window@1000000": 3,
+     "auto-compact@1000000:67000": 49
+    },
+    "current": "auto-compact@1000000:67000"
+   }
+  },
+  {
+   "prox": null,
+   "eff": {
+    "pct": 3,
+    "basis": "window"
+   },
+   "effWin": {
+    "pct": 3,
+    "basis": "window"
+   },
+   "measures": {
+    "all": {
+     "window@1000000": 3
+    },
+    "current": "window@1000000"
+   }
+  },
+  {
+   "prox": null,
+   "eff": {
+    "pct": 75,
+    "basis": "window"
+   },
+   "effWin": {
+    "pct": 75,
+    "basis": "window"
+   },
+   "measures": {
+    "all": {
+     "window@200000": 75
+    },
+    "current": "window@200000"
+   }
+  },
+  {
+   "prox": null,
+   "eff": {
+    "pct": 3,
+    "basis": "window"
+   },
+   "effWin": {
+    "pct": 3,
+    "basis": "window"
+   },
+   "measures": {
+    "all": {
+     "window@1000000": 3
+    },
+    "current": "window@1000000"
+   }
+  },
+  {
+   "prox": null,
+   "eff": {
+    "pct": 3,
+    "basis": "window"
+   },
+   "effWin": {
+    "pct": 3,
+    "basis": "window"
+   },
+   "measures": {
+    "all": {
+     "window@1000000": 3
+    },
+    "current": "window@1000000"
+   }
+  },
+  {
+   "prox": 82,
+   "eff": {
+    "pct": 82,
+    "basis": "auto-compact",
+    "prox": 82
+   },
+   "effWin": {
+    "pct": 68,
+    "basis": "window",
+    "prox": 82
+   },
+   "measures": {
+    "all": {
+     "window@200000": 68,
+     "auto-compact@200000:167000": 82
+    },
+    "current": "auto-compact@200000:167000"
+   }
+  }
+ ],
+ "alerts": {
+  "windowCrossings": [
+   {
+    "current": "window@200000",
+    "alert": null,
+    "memo": {
+     "warned": false,
+     "critical": false
+    }
+   },
+   {
+    "current": "window@200000",
+    "alert": "warn",
+    "memo": {
+     "warned": true,
+     "critical": false,
+     "key": "window@200000"
+    }
+   },
+   {
+    "current": "window@200000",
+    "alert": null,
+    "memo": {
+     "warned": true,
+     "critical": false,
+     "key": "window@200000"
+    }
+   },
+   {
+    "current": "window@200000",
+    "alert": null,
+    "memo": {
+     "warned": true,
+     "critical": false,
+     "key": "window@200000"
+    }
+   },
+   {
+    "current": "window@200000",
+    "alert": "critical",
+    "memo": {
+     "warned": true,
+     "critical": true,
+     "key": "window@200000"
+    }
+   },
+   {
+    "current": "window@200000",
+    "alert": null,
+    "memo": {
+     "warned": true,
+     "critical": true,
+     "key": "window@200000"
+    }
+   },
+   {
+    "current": "window@200000",
+    "alert": null,
+    "memo": {
+     "warned": true,
+     "critical": true,
+     "key": "window@200000"
+    }
+   },
+   {
+    "current": "window@200000",
+    "alert": null,
+    "memo": {
+     "warned": true,
+     "critical": false,
+     "key": "window@200000"
+    }
+   },
+   {
+    "current": "window@200000",
+    "alert": "critical",
+    "memo": {
+     "warned": true,
+     "critical": true,
+     "key": "window@200000"
+    }
+   },
+   {
+    "current": "window@200000",
+    "alert": null,
+    "memo": {
+     "warned": false,
+     "critical": false
+    }
+   },
+   {
+    "current": "window@200000",
+    "alert": "warn",
+    "memo": {
+     "warned": true,
+     "critical": false,
+     "key": "window@200000"
+    }
+   }
+  ],
+  "skipToCritical": [
+   {
+    "current": "window@200000",
+    "alert": null,
+    "memo": {
+     "warned": false,
+     "critical": false
+    }
+   },
+   {
+    "current": "window@200000",
+    "alert": "critical",
+    "memo": {
+     "warned": true,
+     "critical": true,
+     "key": "window@200000"
+    }
+   },
+   {
+    "current": "window@200000",
+    "alert": null,
+    "memo": {
+     "warned": true,
+     "critical": false,
+     "key": "window@200000"
+    }
+   },
+   {
+    "current": "window@200000",
+    "alert": null,
+    "memo": {
+     "warned": true,
+     "critical": false,
+     "key": "window@200000"
+    }
+   }
+  ],
+  "missing": [
+   {
+    "current": null,
+    "alert": null,
+    "memo": {
+     "warned": false,
+     "critical": false
+    }
+   },
+   {
+    "current": "window@200000",
+    "alert": "warn",
+    "memo": {
+     "warned": true,
+     "critical": false,
+     "key": "window@200000"
+    }
+   },
+   {
+    "current": null,
+    "alert": null,
+    "memo": {
+     "warned": true,
+     "critical": false,
+     "key": "window@200000"
+    }
+   },
+   {
+    "current": "window@200000",
+    "alert": null,
+    "memo": {
+     "warned": true,
+     "critical": false,
+     "key": "window@200000"
+    }
+   }
+  ],
+  "basisFlipNoRearm": [
+   {
+    "current": "auto-compact@200000:167000",
+    "alert": "critical",
+    "memo": {
+     "warned": true,
+     "critical": true,
+     "key": "auto-compact@200000:167000"
+    }
+   },
+   {
+    "current": "window@200000",
+    "alert": null,
+    "memo": {
+     "warned": true,
+     "critical": true,
+     "key": "auto-compact@200000:167000"
+    }
+   },
+   {
+    "current": "auto-compact@200000:167000",
+    "alert": null,
+    "memo": {
+     "warned": true,
+     "critical": true,
+     "key": "auto-compact@200000:167000"
+    }
+   },
+   {
+    "current": "auto-compact@200000:167000",
+    "alert": null,
+    "memo": {
+     "warned": true,
+     "critical": false,
+     "key": "auto-compact@200000:167000"
+    }
+   },
+   {
+    "current": "auto-compact@200000:167000",
+    "alert": "critical",
+    "memo": {
+     "warned": true,
+     "critical": true,
+     "key": "auto-compact@200000:167000"
+    }
+   }
+  ],
+  "offFlip": [
+   {
+    "current": "auto-compact@200000:167000",
+    "alert": "critical",
+    "memo": {
+     "warned": true,
+     "critical": true,
+     "key": "auto-compact@200000:167000"
+    }
+   },
+   {
+    "current": "window@200000",
+    "alert": null,
+    "memo": {
+     "warned": true,
+     "critical": true,
+     "key": "auto-compact@200000:167000"
+    }
+   },
+   {
+    "current": "auto-compact@200000:167000",
+    "alert": null,
+    "memo": {
+     "warned": true,
+     "critical": true,
+     "key": "auto-compact@200000:167000"
+    }
+   }
+  ],
+  "windowChangeFresh": [
+   {
+    "current": "auto-compact@200000:167000",
+    "alert": "critical",
+    "memo": {
+     "warned": true,
+     "critical": true,
+     "key": "auto-compact@200000:167000"
+    }
+   },
+   {
+    "current": "window@1000000",
+    "alert": "critical",
+    "memo": {
+     "warned": true,
+     "critical": true,
+     "key": "window@1000000"
+    }
+   }
+  ],
+  "thresholdChangeSameWindow": [
+   {
+    "current": "auto-compact@200000:167000",
+    "alert": "critical",
+    "memo": {
+     "warned": true,
+     "critical": true,
+     "key": "auto-compact@200000:167000"
+    }
+   },
+   {
+    "current": "auto-compact@200000:150000",
+    "alert": null,
+    "memo": {
+     "warned": true,
+     "critical": true,
+     "key": "auto-compact@200000:167000"
+    }
+   }
+  ],
+  "windowBasisConfig": [
+   {
+    "current": "window@1000000",
+    "alert": null,
+    "memo": {
+     "warned": false,
+     "critical": false
+    }
+   },
+   {
+    "current": "window@1000000",
+    "alert": "warn",
+    "memo": {
+     "warned": true,
+     "critical": false,
+     "key": "window@1000000"
+    }
+   }
+  ],
+  "custom4050": [
+   {
+    "current": "window@200000",
+    "alert": "warn",
+    "memo": {
+     "warned": true,
+     "critical": false,
+     "key": "window@200000"
+    }
+   },
+   {
+    "current": "window@200000",
+    "alert": "critical",
+    "memo": {
+     "warned": true,
+     "critical": true,
+     "key": "window@200000"
+    }
+   },
+   {
+    "current": "window@200000",
+    "alert": null,
+    "memo": {
+     "warned": true,
+     "critical": true,
+     "key": "window@200000"
+    }
+   },
+   {
+    "current": "window@200000",
+    "alert": null,
+    "memo": {
+     "warned": true,
+     "critical": true,
+     "key": "window@200000"
+    }
+   },
+   {
+    "current": "window@200000",
+    "alert": null,
+    "memo": {
+     "warned": false,
+     "critical": false
+    }
+   },
+   {
+    "current": "window@200000",
+    "alert": "warn",
+    "memo": {
+     "warned": true,
+     "critical": false,
+     "key": "window@200000"
+    }
+   }
+  ]
+ },
+ "alertText": {
+  "warnWindow": "Context at 60% (120k of 200k). Plan a handoff soon: /session-handoff:handoff or /compact.",
+  "critWindowNoCmd": "Context at 90%. Consider a handoff now: /compact or a fresh session. Nothing runs automatically.",
+  "warnAc": "Auto-compaction ≈61% of the way (41k of the 67k-token threshold; approximate). Plan a handoff soon: /session-handoff:handoff or /compact.",
+  "critAc": "Auto-compaction ≈84% of the way (56k of the 67k-token threshold; approximate). Consider a handoff now: /session-handoff:handoff or /compact. Nothing runs automatically.",
+  "acButWindowBasis": "Context at 6% (56k of 1.00M). Plan a handoff soon: /session-handoff:handoff or /compact."
+ },
+ "bandModel": [
+  {
+   "level": "unknown",
+   "ctxLevel": "unknown",
+   "basis": "window",
+   "label": "ctx —",
+   "detail": "waiting for the first response",
+   "showHandoff": false
+  },
+  {
+   "level": "ok",
+   "ctxLevel": "ok",
+   "basis": "window",
+   "label": "ctx 25%",
+   "detail": "50k/200k · last turn in 50k out 900 · cache 96%",
+   "showHandoff": false
+  },
+  {
+   "level": "critical",
+   "ctxLevel": "critical",
+   "basis": "window",
+   "label": "ctx 85%",
+   "detail": "170k/200k · handoff recommended",
+   "showHandoff": true
+  },
+  {
+   "level": "ok",
+   "ctxLevel": "ok",
+   "basis": "auto-compact",
+   "label": "ctx 3%",
+   "detail": "33k/1.00M",
+   "showHandoff": false,
+   "compact": {
+    "text": "auto-compact ≈49%",
+    "level": "ok"
+   }
+  },
+  {
+   "level": "ok",
+   "ctxLevel": "ok",
+   "basis": "window",
+   "label": "ctx 6%",
+   "detail": "60k/1.00M",
+   "showHandoff": false,
+   "compact": {
+    "text": "auto-compact ≈90%",
+    "level": "unknown"
+   }
+  },
+  {
+   "level": "ok",
+   "ctxLevel": "ok",
+   "basis": "window",
+   "label": "ctx 3%",
+   "detail": "33k/1.00M",
+   "showHandoff": false,
+   "compact": {
+    "text": "auto-compact off",
+    "level": "unknown"
+   }
+  }
+ ],
+ "autoCompactLine": [
+  "auto-compact threshold: not read yet (read after the first response)",
+  "auto-compaction is off (settings)",
+  "auto-compact threshold: not available (no threshold reported)",
+  "auto-compact at 67k tokens · compaction window 100k (set by CLAUDE_CODE_AUTO_COMPACT_WINDOW) · now ≈49% of the way",
+  "auto-compact at 67k tokens · now ≈49% of the way"
+ ],
+ "compactionLine": [
+  null,
+  "1 compaction · last manual: conversation 42k → 9.9k",
+  "2 compactions · last manual"
+ ],
+ "cacheHit": [
+  80,
+  null
+ ]
+}
